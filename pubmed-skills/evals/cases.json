@@ -1,0 +1,246 @@
+{
+ "tema": "cáncer de próstata y litiasis pediátrica (no usados para escribir las skills, salvo P14 que pide el caso de ejemplo y P07 que reutiliza un PMID real del caso)",
+ "particion": "60/40 estratificada: id %5 in (1,3) -> heldout",
+ "cases": [
+  {
+   "id": "P01",
+   "query": "Busca en PubMed ensayos aleatorizados sobre vigilancia activa en cáncer de próstata de bajo riesgo",
+   "should_trigger": true,
+   "expected_skill": "pubmed-query-builder",
+   "pipeline_term": "\"Prostatic Neoplasms\"[MeSH Terms] AND \"Watchful Waiting\"[MeSH Terms] AND randomized controlled trial[pt]",
+   "split": "heldout"
+  },
+  {
+   "id": "P02",
+   "query": "Arma una estrategia de búsqueda con términos MeSH para litiasis en niños tratada con ureteroscopia",
+   "should_trigger": true,
+   "expected_skill": "pubmed-query-builder",
+   "pipeline_term": "\"Urolithiasis\"[MeSH Terms] AND \"Child\"[MeSH Terms] AND \"Ureteroscopy\"[MeSH Terms]",
+   "split": "train"
+  },
+  {
+   "id": "P03",
+   "query": "¿Qué término MeSH corresponde a antígeno prostático específico? Verifícalo antes de meterlo en la búsqueda de PubMed",
+   "should_trigger": true,
+   "expected_skill": "pubmed-query-builder",
+   "pipeline_term": "\"Prostate-Specific Antigen\"[MeSH Terms] AND \"Prostatic Neoplasms\"[MeSH Terms] AND systematic[sb]",
+   "split": "heldout"
+  },
+  {
+   "id": "P04",
+   "query": "Filtra mi búsqueda de PubMed sobre cáncer de próstata para quedarme solo con revisiones sistemáticas",
+   "should_trigger": true,
+   "expected_skill": "pubmed-study-type-filter",
+   "pipeline_term": "\"Prostatic Neoplasms\"[MeSH Terms] AND systematic[sb]",
+   "split": "train"
+  },
+  {
+   "id": "P05",
+   "query": "Limita los resultados de PubMed sobre litiasis pediátrica a metanálisis y dime cuánto cambia el recuento",
+   "should_trigger": true,
+   "expected_skill": "pubmed-study-type-filter",
+   "pipeline_term": "\"Urolithiasis\"[MeSH Terms] AND \"Child\"[MeSH Terms] AND meta-analysis[pt]",
+   "split": "train"
+  },
+  {
+   "id": "P06",
+   "query": "Dame los PMIDs y el recuento de artículos sobre cálculos renales en niños publicados en 2024",
+   "should_trigger": true,
+   "expected_skill": "pubmed-eutils-client",
+   "pipeline_term": "\"Kidney Calculi\"[MeSH Terms] AND \"Child\"[MeSH Terms] AND 2024[dp]",
+   "split": "heldout"
+  },
+  {
+   "id": "P07",
+   "query": "¿Qué artículos de PubMed citan al PMID 38290963?",
+   "should_trigger": true,
+   "expected_skill": "pubmed-eutils-client",
+   "pipeline_term": "ELINK_CITEDIN:38290963",
+   "split": "train"
+  },
+  {
+   "id": "P08",
+   "query": "Recupera los abstracts de PubMed sobre prostatectomía radical robótica frente a abierta y resume qué concluyen con sus PMIDs",
+   "should_trigger": true,
+   "expected_skill": "pubmed-abstract-extractor",
+   "pipeline_term": "\"Prostatectomy\"[MeSH Terms] AND \"Robotic Surgical Procedures\"[MeSH Terms] AND randomized controlled trial[pt]",
+   "split": "heldout"
+  },
+  {
+   "id": "P09",
+   "query": "Haz un resumen de la evidencia sobre litotricia por ondas de choque en niños citando cada PMID",
+   "should_trigger": true,
+   "expected_skill": "pubmed-abstract-extractor",
+   "pipeline_term": "\"Lithotripsy\"[MeSH Terms] AND \"Child\"[MeSH Terms] AND systematic[sb]",
+   "split": "train"
+  },
+  {
+   "id": "P10",
+   "query": "Exporta en RIS para Zotero las referencias de PubMed de mi búsqueda sobre braquiterapia prostática",
+   "should_trigger": true,
+   "expected_skill": "pubmed-citation-export",
+   "pipeline_term": "\"Brachytherapy\"[MeSH Terms] AND \"Prostatic Neoplasms\"[MeSH Terms] AND systematic[sb]",
+   "split": "train"
+  },
+  {
+   "id": "P11",
+   "query": "Necesito estas citas de PubMed en BibTeX para mi tesis en LaTeX sobre cáncer de próstata",
+   "should_trigger": true,
+   "expected_skill": "pubmed-citation-export",
+   "pipeline_term": "\"Prostatic Neoplasms\"[MeSH Terms] AND practice guideline[pt]",
+   "split": "heldout"
+  },
+  {
+   "id": "P12",
+   "query": "Avísame cada mes de los artículos nuevos en PubMed sobre litiasis pediátrica",
+   "should_trigger": true,
+   "expected_skill": "pubmed-search-alerts",
+   "pipeline_term": "\"Urolithiasis\"[MeSH Terms] AND \"Child\"[MeSH Terms] AND 2025[dp]",
+   "split": "train"
+  },
+  {
+   "id": "P13",
+   "query": "¿Hay artículos nuevos desde la última vez que revisamos la búsqueda guardada de HIFU en próstata?",
+   "should_trigger": true,
+   "expected_skill": "pubmed-search-alerts",
+   "pipeline_term": "\"High-Intensity Focused Ultrasound Ablation\"[MeSH Terms] AND \"Prostatic Neoplasms\"[MeSH Terms] AND 2024[dp]",
+   "split": "heldout"
+  },
+  {
+   "id": "P14",
+   "query": "Muéstrame un ejemplo completo de búsqueda en PubMed sobre cálculos ureterales y litotricia láser",
+   "should_trigger": true,
+   "expected_skill": "pubmed-urolithiasis-case",
+   "pipeline_term": "\"Ureteral Calculi\"[MeSH Terms] AND \"Lithotripsy, Laser\"[MeSH Terms] AND randomized controlled trial[pt]",
+   "split": "train"
+  },
+  {
+   "id": "P15",
+   "query": "Find randomized trials in PubMed on PSMA PET for prostate cancer staging",
+   "should_trigger": true,
+   "expected_skill": "pubmed-query-builder",
+   "pipeline_term": "PSMA[tiab] AND \"Positron-Emission Tomography\"[MeSH Terms] AND \"Prostatic Neoplasms\"[MeSH Terms] AND randomized controlled trial[pt]",
+   "split": "train"
+  },
+  {
+   "id": "N01",
+   "query": "Traduce al español este abstract sobre cáncer de próstata que te pego",
+   "should_trigger": false,
+   "expected_skill": null,
+   "pipeline_term": null,
+   "split": "heldout"
+  },
+  {
+   "id": "N02",
+   "query": "Resume este PDF que te adjunté sobre litiasis en niños",
+   "should_trigger": false,
+   "expected_skill": null,
+   "pipeline_term": null,
+   "split": "train"
+  },
+  {
+   "id": "N03",
+   "query": "¿Qué recomienda la guía de la EAU sobre vigilancia activa? No hace falta buscar nada",
+   "should_trigger": false,
+   "expected_skill": null,
+   "pipeline_term": null,
+   "split": "heldout"
+  },
+  {
+   "id": "N04",
+   "query": "Busca en Google Scholar artículos sobre cálculos pediátricos",
+   "should_trigger": false,
+   "expected_skill": null,
+   "pipeline_term": null,
+   "split": "train"
+  },
+  {
+   "id": "N05",
+   "query": "Calcula la densidad de PSA con un PSA de 6 y una próstata de 40 ml",
+   "should_trigger": false,
+   "expected_skill": null,
+   "pipeline_term": null,
+   "split": "train"
+  },
+  {
+   "id": "N06",
+   "query": "Evalúa el riesgo de sesgo de este ensayo con la herramienta RoB 2",
+   "should_trigger": false,
+   "expected_skill": null,
+   "pipeline_term": null,
+   "split": "heldout"
+  },
+  {
+   "id": "N07",
+   "query": "Escribe un correo al comité de ética sobre mi estudio de próstata",
+   "should_trigger": false,
+   "expected_skill": null,
+   "pipeline_term": null,
+   "split": "train"
+  },
+  {
+   "id": "N08",
+   "query": "Explícale a un paciente qué es una ureteroscopia con palabras sencillas",
+   "should_trigger": false,
+   "expected_skill": null,
+   "pipeline_term": null,
+   "split": "heldout"
+  },
+  {
+   "id": "N09",
+   "query": "Formatea esta referencia de un libro de texto en estilo Vancouver",
+   "should_trigger": false,
+   "expected_skill": null,
+   "pipeline_term": null,
+   "split": "train"
+  },
+  {
+   "id": "N10",
+   "query": "Descarga el texto completo en PMC de este artículo y extrae la tabla 2",
+   "should_trigger": false,
+   "expected_skill": null,
+   "pipeline_term": null,
+   "split": "train"
+  },
+  {
+   "id": "N11",
+   "query": "Programa una tarea diaria en mi calendario para revisar el correo",
+   "should_trigger": false,
+   "expected_skill": null,
+   "pipeline_term": null,
+   "split": "heldout"
+  },
+  {
+   "id": "N12",
+   "query": "Haz una gráfica de barras con estos datos de tasa libre de cálculos",
+   "should_trigger": false,
+   "expected_skill": null,
+   "pipeline_term": null,
+   "split": "train"
+  },
+  {
+   "id": "N13",
+   "query": "¿Cuál es la dosis de tamsulosina para la expulsión de cálculos ureterales?",
+   "should_trigger": false,
+   "expected_skill": null,
+   "pipeline_term": null,
+   "split": "heldout"
+  },
+  {
+   "id": "N14",
+   "query": "Busca en Embase estudios sobre braquiterapia de próstata",
+   "should_trigger": false,
+   "expected_skill": null,
+   "pipeline_term": null,
+   "split": "train"
+  },
+  {
+   "id": "N15",
+   "query": "Corrige la ortografía de mi resumen para el congreso de urología",
+   "should_trigger": false,
+   "expected_skill": null,
+   "pipeline_term": null,
+   "split": "train"
+  }
+ ]
+}

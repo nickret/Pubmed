@@ -1,0 +1,43 @@
+{
+  "name": "pubmed-skills",
+  "owner": {
+    "name": "Goat Gurux"
+  },
+  "metadata": {
+    "description": "Skills para buscar, recuperar, resumir y citar literatura de PubMed sin inventar PMIDs",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "pubmed-search",
+      "description": "Construir y ejecutar búsquedas en PubMed: consulta con MeSH verificados, filtros por tipo de estudio, cliente E-utilities y alertas",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/pubmed-query-builder",
+        "./skills/pubmed-study-type-filter",
+        "./skills/pubmed-eutils-client",
+        "./skills/pubmed-search-alerts"
+      ]
+    },
+    {
+      "name": "pubmed-evidence",
+      "description": "Resumir abstracts con PMIDs verificables y exportar citas (RIS, NBIB, CSL-JSON, BibTeX local)",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/pubmed-abstract-extractor",
+        "./skills/pubmed-citation-export"
+      ]
+    },
+    {
+      "name": "pubmed-examples",
+      "description": "Caso trabajado de punta a punta: litiasis urinaria",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/pubmed-urolithiasis-case"
+      ]
+    }
+  ]
+}
